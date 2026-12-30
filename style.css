@@ -1,0 +1,383 @@
+/* ===== Base theme ===== */
+
+:root {
+  --bg: #000000;
+  --fg: #339933;
+  --ui-bg: #000000;
+  --ui-fg: #339933;
+  --gutter: 10px;
+}
+
+/* Let the browser scale sensibly across devices */
+html {
+  /* 16–22px equivalent, scales slightly with viewport */
+  font-size: clamp(16px, 1.4vw + 0.5rem, 22px);
+  height: 100%;
+}
+
+body {
+  box-sizing: border-box;
+  height: 100vh;
+  min-height: 100vh;
+  margin: 0;
+  padding: var(--gutter, 10px);
+
+  background: var(--bg);
+  color: var(--fg);
+  font-family: monospace;
+
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+}
+
+/* ===== Generic elements ===== */
+
+a {
+  color: var(--fg);
+  text-decoration: underline;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+video {
+  display: block;
+  max-width: 1000px;
+  height: auto;
+  margin: 0 auto;
+  padding: 10px;
+}
+
+audio {
+	display: block;
+	margin: 0 auto;
+}
+
+#container {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.post-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.container p {
+  max-width: 1000px; /* Set a maximum width for content */
+}
+
+.container h1.title {
+  text-align: center;
+}
+
+.container h1 {
+  text-align: center;
+}
+
+.container h2 {
+  text-align: center;
+}
+
+.container h3 {
+	text-align: center;
+}
+
+.container h4 {
+	text-align: center;
+}
+
+
+.container ul {
+  text-align: center;
+}
+
+.container li {
+	text-align: center;
+}
+
+.container ol {
+  text-align: center;
+}
+
+/* Left-align header + keep-internet-free button images on desktop */
+@media (min-width: 769px) {
+  #header img,
+  #keep-internet-free-button img {
+    margin-inline: 0 auto;
+  }
+}
+
+ul,
+ol {
+  padding-left: 1.2rem;
+}
+
+li {
+  padding-block: 10px;
+}
+
+/* ===== Homepage Specific Elements ===== */
+
+#container > div {
+  padding: 10px;
+}
+
+#bitcoin-address {
+  overflow-wrap: break-word;
+  word-break: break-all;
+}
+
+#donate-link img {
+  margin-inline: 0 auto;
+}
+
+#pixel-area img {
+	margin-inline: 0 auto;
+}
+
+#keep-internet-free-button {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#noscript-message {
+	padding: 10px;
+}
+
+/* ===== Terminal layout ===== */
+
+#header {
+  margin: 0;
+}
+
+#noahie-art {
+  cursor: pointer;
+}
+
+#header pre {
+  margin: 0;
+  line-height: 1.1;
+}
+
+/* Status bar at the top */
+#status-bar {
+  background: var(--ui-bg);
+  color: var(--ui-fg);
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+/* Main terminal output area */
+#terminal {
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Input line fixed at bottom of viewport area */
+#input-line {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 6px;
+
+  position: sticky;
+  bottom: 0;
+
+  background: var(--bg);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+#prompt {
+  margin: 0;
+  white-space: nowrap;
+}
+
+#input {
+  background: none;
+  border: none;
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+  width: 100%;
+  padding: 4px 0;
+}
+
+/* ===== Responsive tweaks ===== */
+
+/* Tablets / small laptops */
+@media (max-width: 1024px) {
+  body {
+    padding: 8px;
+  }
+
+  html {
+    font-size: 1.9rem;
+    height: 100%;
+  }
+
+
+  #header pre {
+    font-size: 0.9rem;
+  }
+
+  #status-bar {
+    font-size: 0.9rem;
+  }
+
+  #input {
+    padding: 6px 0;
+  }
+
+  table {
+    table-layout: auto;
+    border-collapse: collapse;
+    width: 100%;
+  }
+  
+  td {
+    padding: 10px 18px; 
+    white-space: nowrap;  
+    font-size: 0.6rem; 
+  }
+
+}
+
+/* Phones */
+@media (max-width: 768px) {
+  body {
+    padding: 8px;
+    row-gap: 6px;
+  }
+
+  html {
+    /* Slightly larger base on phones */
+    font-size: clamp(17px, 4vw, 20px);
+  }
+
+  #header pre {
+    font-size: 0.8rem;
+  }
+
+  #status-bar {
+    font-size: 0.8rem;
+  }
+
+  #input {
+    padding: 6px 0;
+  }
+
+  #keep-internet-free-button {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  table {
+    table-layout: auto;
+    border-collapse: collapse;
+    width: 100%;
+  }
+  
+  td {
+    padding: 10px 18px; 
+    white-space: nowrap; 
+    font-size: 0.6rem;   
+  }
+}
+
+/* Tiny phones / very cramped viewports */
+@media (max-width: 480px) {
+  body {
+    padding: 6px;
+  }
+
+  #status-bar {
+    font-size: 0.75rem;
+    padding: 4px 8px;
+  }
+
+  #input {
+    font-size: 0.95rem;
+  }
+}
+
+/* Override for blog index page */
+.blog-index .container p {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.blog-index .container h1.title {
+  text-align: left;
+}
+
+.blog-index .container h3 {
+  text-align: left;
+}
+
+.blog-index .container h1 {
+  text-align: left;
+}
+
+.blog-index .container h2 {
+  text-align: left;
+}
+
+.blog-index .container ul {
+  text-align: left;
+}
+
+.blog-index .container ol {
+  text-align: left;
+}
+
+.blog-index .container li {
+  text-align: left;
+}
+
+.rss-post p, .rss-post h1, .rss-post h2, .rss-post ul, .rss-post li {
+	max-width: 1000px;
+	margin: 0 auto 1.5em;
+}
+
+.rss-post #rss-icon, .rss-post #singularity, .rss-post #slop {
+  margin-bottom: 1.5em;
+}
+
+.blog-post p, blockquote,
+.blog-post ol,
+.blog-post ul {
+	max-width: 1000px;
+	margin: 0 auto;
+	padding: 20px;
+}
+
+.blog-post ol,
+.blog-post ul {
+	list-style-position: inside;
+}
+
+.blog-post li {
+	text-align: left;
+}
+
+.blog-post li p {
+	max-width: none;
+	margin: 0;
+	padding: 0;
+}
+
+#donate-link-blog img {
+	display: flex;
+	margin: 0 auto;	
+}

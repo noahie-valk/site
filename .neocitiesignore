@@ -1,0 +1,6 @@
+.git
+.gitignore
+deploy.sh
+*.sh
+.DS_Store
+*~
