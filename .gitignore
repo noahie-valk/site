@@ -1,0 +1,30 @@
+# OS files
+.DS_Store
+Thumbs.db
+*~
+*.bak
+*.orig
+
+# Large media files (better off with Git LFS or on Neocities)
+images/*.mp4
+images/*.webm
+images/*.mov
+*.mp3
+*.wav
+*.ogg
+
+# Log and generated files
+link-log/*.html
+link-log/search_index.en.js
+link-log/sitemap.xml
+
+# Deploy script (if you don't want versioned)
+deploy.sh
+
+# Neocities ignore file (separate from .gitignore)
+.neocitiesignore
+
+# Node.js / build artifacts (if applicable)
+node_modules/
+dist/
+build/
