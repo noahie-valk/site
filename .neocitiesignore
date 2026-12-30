@@ -4,3 +4,8 @@ deploy.sh
 *.sh
 .DS_Store
 *~
+node_modules
+package.json
+package-lock.json
+.husky
+.stylelintrc.json

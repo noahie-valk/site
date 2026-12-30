@@ -6,7 +6,6 @@
     "declaration-block-no-duplicate-properties": true,
     "property-no-unknown": true,
     "selector-pseudo-class-no-unknown": true,
-    "font-family-no-generic-names": true,
-    "value-no-vowels": true
+    "color-hex-length": "short"
   }
 }
